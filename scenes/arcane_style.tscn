@@ -30,7 +30,7 @@ turbulence_noise_strength = 0.6
 
 [sub_resource type="StandardMaterial3D" id="MotesMat"]
 shading_mode = 0
-albedo_color = Color(0.45, 1.6, 1.35, 1)
+albedo_color = Color(0.95, 0.72, 0.45, 1)
 billboard_mode = 3
 billboard_keep_scale = true
 
@@ -54,18 +54,6 @@ shadow_enabled = true
 rotation = Vector3(-0.6, -0.9, 0)
 light_color = Color(0.25, 0.75, 0.85, 1)
 light_energy = 0.35
-
-[node name="MagentaLight" type="OmniLight3D" parent="Look"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3, 1)
-light_color = Color(1, 0.2, 0.6, 1)
-light_energy = 5.0
-omni_range = 11.0
-
-[node name="TealLight" type="OmniLight3D" parent="Look"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3, -15)
-light_color = Color(0.1, 0.95, 0.75, 1)
-light_energy = 5.0
-omni_range = 13.0
 
 [node name="PaintQuad" type="MeshInstance3D" parent="Look"]
 cast_shadow = 0
