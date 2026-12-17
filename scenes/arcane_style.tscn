@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/arcane_style.gd" id="1"]
+[ext_resource type="Environment" path="res://scenes/arcane_environment.tres" id="2"]
+[ext_resource type="Shader" path="res://shaders/arcane/arcane_post.gdshader" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/arcane/brush_strokes.png" id="4"]
+
+[sub_resource type="ShaderMaterial" id="PostMat"]
+render_priority = -128
+shader = ExtResource("3")
+shader_parameter/brush_tex = ExtResource("4")
+
+[sub_resource type="QuadMesh" id="PostQuad"]
+material = SubResource("PostMat")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="MotesProcess"]
+emission_shape = 3
+emission_box_extents = Vector3(12, 3.5, 12)
+direction = Vector3(0.3, 1, 0)
+spread = 40.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+gravity = Vector3(0, 0.05, 0)
+scale_min = 0.4
+scale_max = 1.2
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+
+[sub_resource type="StandardMaterial3D" id="MotesMat"]
+shading_mode = 0
+albedo_color = Color(0.45, 1.6, 1.35, 1)
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="MotesQuad"]
+material = SubResource("MotesMat")
+size = Vector2(0.035, 0.035)
+
+[node name="ArcaneStyle" type="Node"]
+script = ExtResource("1")
+environment = ExtResource("2")
+
+[node name="Look" type="Node3D" parent="."]
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Look"]
+rotation = Vector3(-0.42, 2.24, 0)
+light_color = Color(1, 0.68, 0.44, 1)
+light_energy = 1.9
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="Look"]
+rotation = Vector3(-0.6, -0.9, 0)
+light_color = Color(0.25, 0.75, 0.85, 1)
+light_energy = 0.35
+
+[node name="MagentaLight" type="OmniLight3D" parent="Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3, 1)
+light_color = Color(1, 0.2, 0.6, 1)
+light_energy = 5.0
+omni_range = 11.0
+
+[node name="TealLight" type="OmniLight3D" parent="Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3, -15)
+light_color = Color(0.1, 0.95, 0.75, 1)
+light_energy = 5.0
+omni_range = 13.0
+
+[node name="PaintQuad" type="MeshInstance3D" parent="Look"]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("PostQuad")
+
+[node name="Motes" type="GPUParticles3D" parent="Look"]
+amount = 90
+lifetime = 6.0
+preprocess = 4.0
+fixed_fps = 12
+interpolate = false
+visibility_aabb = AABB(-14, -6, -14, 28, 14, 28)
+process_material = SubResource("MotesProcess")
+draw_pass_1 = SubResource("MotesQuad")

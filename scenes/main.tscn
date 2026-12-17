@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://dex452k0col2b" path="res://scenes/particles.tscn" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://djgaleohnrma" path="res://scenes/stage.tscn" id="10_choun"]
 [ext_resource type="PackedScene" uid="uid://dnwthk5uvyhki" path="res://scenes/stairs_wood.tscn" id="10_ya4ey"]
+[ext_resource type="PackedScene" path="res://scenes/arcane_style.tscn" id="11_arcane"]
+[ext_resource type="PackedScene" path="res://scenes/settings_menu.tscn" id="12_settings"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_choun"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -146,6 +148,17 @@ material = SubResource("StandardMaterial3D_37tqn")
 
 [node name="stairs_wood" parent="." unique_id=750990033 instance=ExtResource("10_ya4ey")]
 transform = Transform3D(-0.4986511, 0, -0.03670257, 0, 0.5, 0, 0.03670257, 0, -0.4986511, 14.319853, 6.7055225e-08, 1.5367603)
+
+[node name="ArcaneStyle" parent="." node_paths=PackedStringArray("world_environment", "sun", "original_post", "rain", "player", "characters") instance=ExtResource("11_arcane")]
+world_environment = NodePath("../WorldEnvironment")
+sun = NodePath("../DirectionalLight3D")
+original_post = NodePath("../ScreenQuad")
+rain = NodePath("../Camera/Rain/Drop")
+player = NodePath("../Player")
+characters = [NodePath("../Player"), NodePath("../Path3D/PathFollow3D/Enemy")]
+
+[node name="SettingsMenu" parent="." node_paths=PackedStringArray("arcane_style") instance=ExtResource("12_settings")]
+arcane_style = NodePath("../ArcaneStyle")
 
 [connection signal="hit" from="Player" to="Path3D/PathFollow3D/Enemy" method="_on_player_hit"]
 
