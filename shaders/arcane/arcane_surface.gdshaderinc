@@ -3,20 +3,7 @@
 
 #include "res://shaders/arcane/arcane_air.gdshaderinc"
 
-uniform vec4 albedo_color : source_color = vec4(1.0);
-uniform sampler2D albedo_tex : source_color, hint_default_white, filter_linear_mipmap, repeat_enable;
-uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
-uniform float normal_strength = 0.0;
-uniform sampler2D metallic_tex : hint_default_white, filter_linear_mipmap, repeat_enable;
-uniform vec4 metallic_channel = vec4(1.0, 0.0, 0.0, 0.0);
-uniform float metallic_amount : hint_range(0.0, 1.0) = 0.0;
-uniform sampler2D emission_tex : source_color, hint_default_black, filter_linear_mipmap, repeat_enable;
-uniform vec3 emission_color : source_color = vec3(0.0);
-uniform bool emission_multiply = false;
-uniform float emission_energy = 1.0;
-uniform bool use_vertex_color = false;
-uniform vec2 uv_scale = vec2(1.0);
-uniform vec2 uv_offset = vec2(0.0);
+#include "res://shaders/surface_inputs.gdshaderinc"
 
 group_uniforms pincel;
 uniform sampler2D brush_tex : filter_linear_mipmap, repeat_enable; // ver tools/make_brush_strokes.py
@@ -121,7 +108,7 @@ void fragment() {
 	vec3 ray = (INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz;
 	float fog = smoothstep(fog_begin, fog_end, length(VERTEX) * (1.0 + v_break * 0.10));
 	FOG = vec4(air_color(atan(ray.x, -ray.z)), fog);
-#ifdef ARCANE_FOLIAGE
+#ifdef LOOK_FOLIAGE
 	ALPHA = albedo_color.a * texture(albedo_tex, UV).a;
 	ALPHA_SCISSOR_THRESHOLD = 0.4;
 #endif

@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/look.gd" id="1"]
+[ext_resource type="Environment" path="res://scenes/looks/manga_environment.tres" id="2"]
+[ext_resource type="Shader" path="res://shaders/manga/manga_surface.gdshader" id="3"]
+[ext_resource type="Shader" path="res://shaders/manga/manga_foliage.gdshader" id="4"]
+[ext_resource type="Shader" path="res://shaders/manga/manga_post.gdshader" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/ink/hatch.png" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/looks/ink_burst.tscn" id="7"]
+
+[sub_resource type="ShaderMaterial" id="PostMat"]
+render_priority = -128
+shader = ExtResource("5")
+shader_parameter/line_fade = Vector2(18, 60)
+
+[sub_resource type="QuadMesh" id="PostQuad"]
+material = SubResource("PostMat")
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="Manga" type="Node3D"]
+script = ExtResource("1")
+environment = ExtResource("2")
+surface = ExtResource("3")
+foliage = ExtResource("4")
+material_params = {
+"hatch_tex": ExtResource("6"),
+"hatch_edge": 0.6
+}
+character_params = {
+"hatch_in_screen": true,
+"hatch_pitch_px": 6.0,
+"detail_blur": 1.0,
+"detail_tone": 0.28,
+"lit_weight": 0.55,
+"value_white": 0.5,
+"shadow_tone": 0.79,
+"shadow_value": 1.0,
+"black_at": 0.92,
+"bounce": 0.3,
+"gloss": 0.6,
+"rim_px": 1.8
+}
+stage_params = {
+"hatch_pitch_px": 8.0,
+"detail_blur": 2.5,
+"detail_tone": 0.3,
+"lit_weight": 0.72,
+"shadow_tone": 0.74,
+"shadow_value": 0.5,
+"air_begin": 16.0,
+"air_end": 75.0,
+"air_lift": 0.65
+}
+burst = ExtResource("7")
+strength_label = "Trama"
+strength_uniform = &"hatch_strength"
+rain_tint = Color(0.05, 0.05, 0.05, 0.75)
+rain_amount = 0.3
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.62, 2.3, 0)
+shadow_enabled = true
+shadow_blur = 0.5
+directional_shadow_mode = 1
+directional_shadow_max_distance = 50.0
+
+[node name="InkQuad" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("PostQuad")

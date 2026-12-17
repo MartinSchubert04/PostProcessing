@@ -1,0 +1,14 @@
+Knight Free: skin alternativa del jugador
+
+Obra:     "Medieval Knight | Sculpture | Game ready"
+Autor:    by__Rx (https://sketchfab.com/by__Rx, https://www.artstation.com/rudy_rx)
+Origen:   https://sketchfab.com/3d-models/medieval-knight-sculpture-game-ready-6cdd055b4afa41eb9360dbbfe75c7f10
+Licencia: Creative Commons Attribution 4.0 (CC BY 4.0), http://creativecommons.org/licenses/by/4.0/
+Fecha:    2026-12-17
+
+Cambios respecto del original (assets/models/medieval_knight/):
+- Las 44 mallas se unieron en una sola con 4 superficies (lo que no tiene agujeros pasó a opaco).
+- Escala a metros y largos de huesos ajustados a los del Paladin del jugador.
+- Se sacaron unos cordones que flotaban lejos de la armadura.
+- Se quitó la animación de ejemplo (idle de Mixamo) y los nodos vacíos.
+- Texturas sin cambios (1024x1024), solo renombradas.

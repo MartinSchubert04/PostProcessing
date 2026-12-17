@@ -1,0 +1,33 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://shaders/manga/manga_sky.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+noise_type = 3
+frequency = 0.006
+fractal_octaves = 4
+fractal_gain = 0.42
+
+[sub_resource type="NoiseTexture2D" id="Clouds"]
+seamless = true
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="SkyMat"]
+shader = ExtResource("1")
+shader_parameter/cloud_tex = SubResource("Clouds")
+shader_parameter/top_tone = 0.5
+shader_parameter/tone_begin = 0.14
+shader_parameter/tone_end = 0.95
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+radiance_size = 0
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.0
+reflected_light_source = 1
+tonemap_mode = 0

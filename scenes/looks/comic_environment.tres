@@ -1,0 +1,18 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://shaders/comic/comic_sky.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="SkyMat"]
+shader = ExtResource("1")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+radiance_size = 0
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.29, 0.3, 0.55, 1)
+reflected_light_source = 1
+tonemap_mode = 0

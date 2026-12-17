@@ -1,0 +1,16 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+
+[deps]
+
+source_file="res://assets/models/world/wine_barrel_01/wine_barrel_01_arm.jpg"
+
+[params]
+
+compress/mode=2
+compress/normal_map=2
+mipmaps/generate=true
+process/fix_alpha_border=true
+detect_3d/compress_to=0

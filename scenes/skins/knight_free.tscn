@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c3fq8bo0qhdy2" path="res://assets/models/knight_free/knight_free.glb" id="1_knight"]
+
+[node name="KnightFree" instance=ExtResource("1_knight")]

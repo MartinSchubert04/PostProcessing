@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/look.gd" id="1"]
+[ext_resource type="Environment" path="res://scenes/looks/comic_environment.tres" id="2"]
+[ext_resource type="Shader" path="res://shaders/comic/comic_post.gdshader" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/ink/hatch.png" id="4"]
+[ext_resource type="Shader" path="res://shaders/comic/comic_surface.gdshader" id="5"]
+[ext_resource type="Shader" path="res://shaders/comic/comic_foliage.gdshader" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/looks/comic_burst.tscn" id="7"]
+
+[sub_resource type="ShaderMaterial" id="PostMat"]
+render_priority = -128
+shader = ExtResource("3")
+
+[sub_resource type="QuadMesh" id="PostQuad"]
+material = SubResource("PostMat")
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="Comic" type="Node3D"]
+script = ExtResource("1")
+environment = ExtResource("2")
+surface = ExtResource("5")
+foliage = ExtResource("6")
+material_params = {
+"hatch_tex": ExtResource("4")
+}
+character_params = {
+"contour_ink": 0.6,
+"flat_size": 0.03,
+"hatch_amount": 1.0,
+"hatch_on_screen": true,
+"hatch_pitch_px": 5.5,
+"normal_amount": 0.8,
+"rim_strength": 1.0,
+"saturation": 1.0,
+"tone_contrast": 1.0,
+"value_high": 0.45,
+"value_low": 0.22
+}
+stage_params = {
+"cast_dark": 0.6,
+"cloud_shadow": 0.6,
+"flat_dark": 0.38,
+"hatch_amount": 1.1
+}
+burst = ExtResource("7")
+strength_label = "Trama"
+strength_uniform = &"hatch_strength"
+strength_default = 0.7
+rain_tint = Color(0.97, 0.98, 0.94, 0.5)
+rain_amount = 0.35
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.62, 2.3, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.12
+shadow_enabled = true
+shadow_normal_bias = 2.0
+shadow_blur = 0.5
+directional_shadow_max_distance = 60.0
+
+[node name="InkQuad" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("PostQuad")

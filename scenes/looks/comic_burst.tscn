@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/visual/arcane_burst.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/ink/ink_burst.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="Mat"]
+render_priority = 1
+shader = ExtResource("2")
+shader_parameter/ink_color = Color(0.05, 0.03, 0.07, 1)
+shader_parameter/paper_color = Color(1, 0.97, 0.88, 1)
+shader_parameter/fill_color = Color(0.91, 0.14, 0.1, 1)
+shader_parameter/mid_color = Color(1, 0.8, 0.08, 1)
+shader_parameter/core_color = Color(1, 0.98, 0.9, 1)
+shader_parameter/inner_lines = 0.35
+
+[sub_resource type="QuadMesh" id="Quad"]
+material = SubResource("Mat")
+size = Vector2(2.6, 2.6)
+
+[node name="ComicBurst" type="MeshInstance3D"]
+cast_shadow = 0
+mesh = SubResource("Quad")
+script = ExtResource("1")

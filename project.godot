@@ -135,3 +135,7 @@ arcane_paint={
 "type": "float",
 "value": 0.7
 }
+hatch_strength={
+"type": "float",
+"value": 0.7
+}

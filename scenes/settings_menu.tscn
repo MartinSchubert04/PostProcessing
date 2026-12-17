@@ -3,7 +3,13 @@
 [ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="1"]
 [ext_resource type="Theme" path="res://scenes/settings_theme.tres" id="2"]
 
-[sub_resource type="ButtonGroup" id="Look"]
+[sub_resource type="ButtonGroup" id="LookGroup"]
+
+[sub_resource type="ButtonGroup" id="CharacterGroup"]
+
+[sub_resource type="ButtonGroup" id="WorldGroup"]
+
+[sub_resource type="ButtonGroup" id="FpsGroup"]
 
 [node name="SettingsMenu" type="CanvasLayer"]
 process_mode = 3
@@ -45,84 +51,217 @@ grow_horizontal = 0
 
 [node name="Rows" type="VBoxContainer" parent="Root/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 22
 
 [node name="Title" type="Label" parent="Root/Panel/Rows"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
 text = "Ajustes"
 
-[node name="Look" type="VBoxContainer" parent="Root/Panel/Rows"]
+[node name="LookRow" type="VBoxContainer" parent="Root/Panel/Rows"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="Root/Panel/Rows/Look"]
+[node name="Label" type="Label" parent="Root/Panel/Rows/LookRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.66, 0.63, 1)
 text = "Look"
 
-[node name="Options" type="HBoxContainer" parent="Root/Panel/Rows/Look"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Original" type="Button" parent="Root/Panel/Rows/Look/Options"]
+[node name="Look" type="GridContainer" parent="Root/Panel/Rows/LookRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="OptionOriginal" type="Button" parent="Root/Panel/Rows/LookRow/Look"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
-button_group = SubResource("Look")
+button_group = SubResource("LookGroup")
 text = "Original"
+metadata/value = "original"
 
-[node name="Arcane" type="Button" parent="Root/Panel/Rows/Look/Options"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
+[node name="OptionArcane" type="Button" parent="Root/Panel/Rows/LookRow/Look"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
-button_group = SubResource("Look")
+button_group = SubResource("LookGroup")
 text = "Arcane"
+metadata/value = "arcane"
 
-[node name="ArcaneOptions" type="VBoxContainer" parent="Root/Panel/Rows"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="PaintHeader" type="HBoxContainer" parent="Root/Panel/Rows/ArcaneOptions"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Root/Panel/Rows/ArcaneOptions/PaintHeader"]
+[node name="OptionComic" type="Button" parent="Root/Panel/Rows/LookRow/Look"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Pincelada"
+toggle_mode = true
+button_group = SubResource("LookGroup")
+text = "Cómic"
+metadata/value = "comic"
 
-[node name="PaintValue" type="Label" parent="Root/Panel/Rows/ArcaneOptions/PaintHeader"]
+[node name="OptionManga" type="Button" parent="Root/Panel/Rows/LookRow/Look"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("LookGroup")
+text = "Manga"
+metadata/value = "manga"
+
+[node name="LookOptions" type="VBoxContainer" parent="Root/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/Rows/LookOptions"]
+layout_mode = 2
+
+[node name="StrengthLabel" type="Label" parent="Root/Panel/Rows/LookOptions/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Intensidad"
+
+[node name="StrengthValue" type="Label" parent="Root/Panel/Rows/LookOptions/Header"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.66, 0.63, 1)
 text = "70 %"
 
-[node name="Paint" type="HSlider" parent="Root/Panel/Rows/ArcaneOptions"]
+[node name="Strength" type="HSlider" parent="Root/Panel/Rows/LookOptions"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 36)
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 step = 5.0
 value = 70.0
 
-[node name="Twos" type="CheckButton" parent="Root/Panel/Rows/ArcaneOptions"]
+[node name="Twos" type="CheckButton" parent="Root/Panel/Rows/LookOptions"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Personajes a 12 fps"
 
-[node name="Hint" type="Label" parent="Root/Panel/Rows/ArcaneOptions"]
+[node name="Hint" type="Label" parent="Root/Panel/Rows/LookOptions"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(0.68, 0.66, 0.63, 1)
 text = "Los ataques siguen a velocidad completa."
 autowrap_mode = 2
 
+[node name="CharacterRow" type="VBoxContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Root/Panel/Rows/CharacterRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.66, 0.63, 1)
+text = "Personaje"
+
+[node name="Character" type="GridContainer" parent="Root/Panel/Rows/CharacterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="OptionOriginal" type="Button" parent="Root/Panel/Rows/CharacterRow/Character"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("CharacterGroup")
+text = "Paladín"
+metadata/value = "original"
+
+[node name="OptionKnight" type="Button" parent="Root/Panel/Rows/CharacterRow/Character"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("CharacterGroup")
+text = "Caballero"
+metadata/value = "knight"
+
+[node name="WorldRow" type="VBoxContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Root/Panel/Rows/WorldRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.66, 0.63, 1)
+text = "Mundo"
+
+[node name="World" type="GridContainer" parent="Root/Panel/Rows/WorldRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="OptionOriginal" type="Button" parent="Root/Panel/Rows/WorldRow/World"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("WorldGroup")
+text = "Original"
+metadata/value = "original"
+
+[node name="OptionRuins" type="Button" parent="Root/Panel/Rows/WorldRow/World"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("WorldGroup")
+text = "Ruinas"
+metadata/value = "ruins"
+
+[node name="FpsRow" type="VBoxContainer" parent="Root/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Root/Panel/Rows/FpsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.66, 0.63, 1)
+text = "Límite de fps"
+
+[node name="Fps" type="GridContainer" parent="Root/Panel/Rows/FpsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="Option30" type="Button" parent="Root/Panel/Rows/FpsRow/Fps"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("FpsGroup")
+text = "30"
+metadata/value = 30
+
+[node name="Option60" type="Button" parent="Root/Panel/Rows/FpsRow/Fps"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("FpsGroup")
+text = "60"
+metadata/value = 60
+
+[node name="Option0" type="Button" parent="Root/Panel/Rows/FpsRow/Fps"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("FpsGroup")
+text = "Sin límite"
+metadata/value = 0
+
 [node name="Close" type="Button" parent="Root/Panel/Rows"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "Volver al juego (Esc)"
